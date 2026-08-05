@@ -39,18 +39,21 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     h1, h2, h3 { font-weight: 600; margin: 0; }
 
+    /* Header now spans the full width so the name sits at the true left
+       edge, instead of inheriting the centered 960px content column. */
     header {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 0;
+      width: 100%;
+      padding: 1.5rem 2rem;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 1.5rem;
       flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
     }
-    header h1 { font-size: 1.6rem; }
-    header p { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+    .header-left { text-align: left; }
+    .header-left h1 { font-size: 1.6rem; text-align: left; }
+    .header-left p { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.92rem; text-align: left; }
 
     .header-right {
       display: flex;
@@ -92,6 +95,7 @@
       gap: 2.5rem;
       align-items: flex-start;
       margin-bottom: 3.5rem;
+      scroll-margin-top: 5.5rem;
     }
     .sidebar {
       flex: 0 0 190px;
@@ -166,7 +170,7 @@
     @media (max-width: 640px) {
       .profile-row { flex-direction: column; align-items: center; text-align: center; }
       .sidebar { flex: none; }
-      header { flex-direction: column; }
+      header { flex-direction: column; padding: 1.25rem 1.5rem; }
       .header-right { align-items: flex-start; width: 100%; }
       .tabs { width: 100%; }
     }
@@ -174,7 +178,7 @@
 </head>
 <body>
   <header>
-    <div>
+    <div class="header-left">
       <h1>Nishi Maru</h1>
       <p>Computational Chemist • PhD Candidate • Machine Learning for Chemistry</p>
     </div>
@@ -182,12 +186,13 @@
     <div class="header-right">
       <!-- TAB LINKS -->
       <nav class="tabs" aria-label="Section navigation">
-        <a class="tab" href="#experience">Experience</a>
+        <a class="tab" href="#about">About</a>
         <a class="tab" href="#education">Education</a>
         <a class="tab" href="#projects">Projects</a>
         <a class="tab" href="#publications">Publications</a>
         <a class="tab" href="#blogs">Blogs</a>
         <a class="tab" href="#mentoring">Mentoring</a>
+        <a class="tab" href="#mentors">Mentors</a>
         <a class="tab" href="#recommendations">Recommendations</a>
       </nav>
       <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
@@ -197,13 +202,16 @@
   <main>
 
     <!-- PHOTO + CONTACTS (left) / DESCRIPTION (right) -->
-    <div class="profile-row">
+    <div id="about" class="profile-row">
       <aside class="sidebar">
         <img src="images/profile.jpg" alt="Nishi Maru" class="profile-photo" />
         <ul class="contact-links">
           <li><a href="mailto:n.b.maru@rug.nl">📧 Email</a></li>
           <li><a href="https://linkedin.com/in/nishi-maru" target="_blank">💼 LinkedIn</a></li>
           <li><a href="https://github.com/nishimaru30" target="_blank">💻 GitHub</a></li>
+          <!-- Add your real ORCID iD and Twitter/X handle below -->
+          <li><a href="#" target="_blank">🪪 ORCID</a></li>
+          <li><a href="#" target="_blank">🐦 Twitter</a></li>
         </ul>
       </aside>
 
@@ -231,31 +239,6 @@
       </div>
     </div>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="block">
-      <h2>Experience</h2>
-
-      <div class="entry">
-        <span class="entry-title">Computational &amp; Organic Chemistry</span>
-        <ul>
-          <li>Machine learning models for yield prediction and classification in Buchwald–Hartwig HTE reactions</li>
-          <li>Solubility prediction models built on xTB-derived quantum descriptors</li>
-          <li>Reaction mechanism studies using semi-empirical (xTB) and DFT methods</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <span class="entry-title">Drug Discovery &amp; Molecular Modeling</span>
-        <span class="entry-meta">Aganitha Cognitive Solutions</span>
-        <ul>
-          <li>Filtering potential drug candidates in discovery pipelines</li>
-          <li>Protein–ligand docking using AutoDock and DiffDock</li>
-          <li>Molecular dynamics simulations to study PROTAC systems</li>
-          <li>Binding energy prediction for protein–ligand complexes using xTB</li>
-        </ul>
-      </div>
-    </section>
-
     <!-- EDUCATION -->
     <section id="education" class="block">
       <h2>Education</h2>
@@ -274,6 +257,12 @@
       <div class="entry">
         <span class="entry-title">B.Sc. Chemistry</span>
         <span class="entry-meta">Ramnarain Ruia College, University of Mumbai · 2017–2020 · CGPA: 9.68 / 10</span>
+      </div>
+
+      <div class="entry">
+        <span class="entry-title">Prior Experience</span>
+        <span class="entry-meta">Aganitha Cognitive Solutions — drug discovery &amp; molecular modeling (docking, PROTAC MD, binding energy prediction)</span>
+        <p>Also built ML models for Buchwald–Hartwig HTE yield prediction, xTB-based solubility prediction, and reaction mechanism studies.</p>
       </div>
     </section>
 
@@ -348,6 +337,21 @@
       </div>
 
       <div class="card placeholder">Add mentees, TA roles, or supervision experience here.</div>
+    </section>
+
+    <!-- MENTORS -->
+    <section id="mentors" class="block">
+      <h2>Mentors</h2>
+      <p style="margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 0.92rem;">
+        A thank-you to the people who helped me get this far.
+      </p>
+
+      <div class="entry">
+        <span class="entry-title">Dr. Robert Pollice</span>
+        <span class="entry-meta">PhD Supervisor, University of Groningen</span>
+      </div>
+
+      <div class="card placeholder">Add labmates, past advisors, teachers, or anyone else you want to thank here.</div>
     </section>
 
     <!-- RECOMMENDATIONS -->
