@@ -5,121 +5,358 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nishi Maru | PhD Candidate</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Move this block into style.css whenever convenient -->
+  <style>
+    :root {
+      --paper: #faf9f5;
+      --ink: #222019;
+      --ink-soft: #635e4f;
+      --line: rgba(34, 32, 25, 0.15);
+      --accent: #2f6f6e;
+    }
+    body.dark {
+      --paper: #1c1b18;
+      --ink: #ece8dc;
+      --ink-soft: #a49d89;
+      --line: rgba(236, 232, 220, 0.15);
+      --accent: #6bbdbb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+    a:hover, a:focus-visible { border-bottom-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    h1, h2, h3 { font-weight: 600; margin: 0; }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 1.6rem; }
+    header p { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* TAB LINKS (top right) */
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid transparent;
+    }
+    .tab:hover { color: var(--ink); border-bottom-color: var(--line); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+    #theme-toggle {
+      background: none; border: 1px solid var(--line); border-radius: 50%;
+      width: 2.25rem; height: 2.25rem; font-size: 1rem; cursor: pointer; flex-shrink: 0;
+    }
+    #theme-toggle:hover { border-color: var(--accent); }
+
+    main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+    /* Profile row: photo + contacts on the left, bio on the right */
+    .profile-row {
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      margin-bottom: 3.5rem;
+    }
+    .sidebar {
+      flex: 0 0 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+    }
+    .profile-photo {
+      width: 190px; height: 190px; object-fit: cover;
+      border-radius: 6px; border: 1px solid var(--line);
+    }
+    .contact-links {
+      list-style: none; margin: 0; padding: 0; width: 100%;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .contact-links li {
+      border: 1px solid var(--line); border-radius: 4px;
+      text-align: center;
+    }
+    .contact-links a {
+      display: block; padding: 0.5rem 0.75rem; font-size: 0.85rem;
+      border-bottom: none; color: var(--ink);
+    }
+    .contact-links a:hover { color: var(--accent); background: var(--line); }
+
+    .intro { flex: 1; }
+    .intro h2 { font-size: 1.15rem; margin-bottom: 0.9rem; }
+    .intro p { margin: 0 0 0.9rem; }
+    .intro p:last-child { margin-bottom: 0; }
+
+    /* Sections */
+    section.block { margin-bottom: 3rem; scroll-margin-top: 5.5rem; }
+    section.block:last-child { margin-bottom: 0; }
+    section.block h2 {
+      font-size: 1.1rem; padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line); margin-bottom: 1.25rem;
+    }
+
+    .entry { margin-bottom: 1.5rem; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-title { font-weight: 600; }
+    .entry-meta { color: var(--ink-soft); font-size: 0.8rem; display: block; margin: 0.15rem 0 0.5rem; }
+    .entry ul { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.9rem; }
+    .entry ul li { margin-bottom: 0.25rem; }
+    .entry p { margin: 0.4rem 0 0; font-size: 0.92rem; }
+
+    .card {
+      border: 1px solid var(--line); border-radius: 4px;
+      padding: 1.1rem 1.3rem; margin-bottom: 1.1rem;
+    }
+    .card:last-child { margin-bottom: 0; }
+    .card-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 1rem; margin-bottom: 0.5rem;
+    }
+    .card-head h3 { font-size: 0.98rem; }
+    .status-tag {
+      font-size: 0.72rem; color: var(--accent); border: 1px solid var(--accent);
+      border-radius: 999px; padding: 0.12rem 0.6rem; white-space: nowrap;
+    }
+    .card p { margin: 0; font-size: 0.9rem; }
+
+    .placeholder { border-style: dashed; color: var(--ink-soft); font-size: 0.88rem; }
+
+    footer {
+      max-width: 960px; margin: 0 auto; padding: 1.5rem;
+      border-top: 1px solid var(--line); text-align: center;
+      color: var(--ink-soft); font-size: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      .profile-row { flex-direction: column; align-items: center; text-align: center; }
+      .sidebar { flex: none; }
+      header { flex-direction: column; }
+      .header-right { align-items: flex-start; width: 100%; }
+      .tabs { width: 100%; }
+    }
+  </style>
 </head>
 <body>
   <header>
-    <h1>Nishi Maru</h1>
-    <p>Computational Chemist • PhD Candidate • Machine Learning for Chemistry</p>
-    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    <div>
+      <h1>Nishi Maru</h1>
+      <p>Computational Chemist • PhD Candidate • Machine Learning for Chemistry</p>
+    </div>
+
+    <div class="header-right">
+      <!-- TAB LINKS -->
+      <nav class="tabs" aria-label="Section navigation">
+        <a class="tab" href="#experience">Experience</a>
+        <a class="tab" href="#education">Education</a>
+        <a class="tab" href="#projects">Projects</a>
+        <a class="tab" href="#publications">Publications</a>
+        <a class="tab" href="#blogs">Blogs</a>
+        <a class="tab" href="#mentoring">Mentoring</a>
+        <a class="tab" href="#recommendations">Recommendations</a>
+      </nav>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
   </header>
 
-  <!-- ABOUT -->
-  <section id="about" class="about-section">
-    <div class="about-container">
-      <div class="about-photo">
-        <img src="images/profile.jpg" alt="Nishi Maru" class="profile-photo" />
-      </div>
-      <div class="about-text">
-        <h2>About Me</h2>
+  <main>
 
+    <!-- PHOTO + CONTACTS (left) / DESCRIPTION (right) -->
+    <div class="profile-row">
+      <aside class="sidebar">
+        <img src="images/profile.jpg" alt="Nishi Maru" class="profile-photo" />
+        <ul class="contact-links">
+          <li><a href="mailto:n.b.maru@rug.nl">📧 Email</a></li>
+          <li><a href="https://linkedin.com/in/nishi-maru" target="_blank">💼 LinkedIn</a></li>
+          <li><a href="https://github.com/nishimaru30" target="_blank">💻 GitHub</a></li>
+        </ul>
+      </aside>
+
+      <div class="intro">
+        <h2>About Me</h2>
         <p>
-          I’m a PhD student in the Stratingh Institute of Chemistry at the University of Groningen, 
-          focusing on computational representations of chiral moieties and machine learning models for stereoselective reactions.
+          I’m a PhD student in the Stratingh Institute of Chemistry at the University of Groningen,
+          focusing on computational representations of chiral moieties and machine learning models
+          for stereoselective reactions.
         </p>
         <p>
-          I am a Marie Skłodowska-Curie PhD Fellow in the 
-          <a href="https://www.tu-chemnitz.de/cataloop/" target="_blank">CATALOOP</a> network, 
-          working under <a href="https://pollicegroup.web.rug.nl" target="_blank">Dr. Robert Pollice.</a>
+          I am a Marie Skłodowska-Curie PhD Fellow in the
+          <a href="https://www.tu-chemnitz.de/cataloop/" target="_blank">CATALOOP</a> network,
+          working under <a href="https://pollicegroup.web.rug.nl" target="_blank">Dr. Robert Pollice</a>.
         </p>
         <p>
           Before my PhD, I worked at
           <a href="https://www.aganitha.ai/" target="_blank">Aganitha Cognitive Solutions</a>
           on drug discovery, predictive analytics, and molecular modeling.
         </p>
-
         <p>
-          Outside of research, I enjoy reading fiction, painting and hiking! Feel free to get in touch and chat if you think I am cool :)    
+          Outside of research, I enjoy reading fiction, painting and hiking! Feel free to get in
+          touch and chat if you think I am cool :)
         </p>
       </div>
     </div>
-  </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <h2>Education</h2>
-    <ul>
-      <li>
-        <strong>PhD in Computational Chemistry</strong>,
-        University of Groningen (2025–2029, expected)<br />
-        Marie Skłodowska-Curie Fellow – Data-driven modeling of stereoselective catalysis
-      </li>
-      <li>
-        <strong>M.Sc. Organic Chemistry</strong>,
-        Ramnarain Ruia College, University of Mumbai (2020–2022), CGPA: 9.88 / 10
-      </li>
-      <li>
-        <strong>B.Sc. Chemistry</strong>,
-        Ramnarain Ruia College, University of Mumbai (2017–2020), CGPA: 9.68 / 10
-      </li>
-    </ul>
-  </section>
+    <!-- EXPERIENCE -->
+    <section id="experience" class="block">
+      <h2>Experience</h2>
 
-  <!-- NEWS -->
-  <section id="news">
-    <h2>News</h2>
-    <ul>
-      <li><strong>August 2026:</strong> Will be moving for the academic secondment! </li>
-      <li><strong>June 2026:</strong> Attended the CAMLC26 workshop, Zaragoza, Spain</li>
-      <li><strong>May 2026:</strong> Attended the Groningen Molecular Chemistry Symposium, The Netherlands </li>
-      <li><strong>Dec 2025:</strong> Attended NWO CHAINS 2025, Veldhoven, The Netherlands</li>
-      <li><strong>Nov 2025:</strong> Attended ChemAI conference, Amsterdam, the Netherlands</li>
-      <li><strong>Nov 2025:</strong> Attended the CATALOOP Introductory Course, Chemnitz, Germany</li>
-      <li><strong>Aug 2025:</strong> Began my PhD at the Pollice Research Group, University of Groningen</li>
-      <li><strong>Jun 2025:</strong> Preparing to move to the Netherlands 🇳🇱</li>
-      <li><strong>Aug 2024:</strong> Moved to the USA to begin PhD at the University of Utah</li>
-      <li><strong>Jun 2024:</strong> Concluded my role at Aganitha Cognitive Solutions</li>
-    </ul>
-  </section>
+      <div class="entry">
+        <span class="entry-title">Computational &amp; Organic Chemistry</span>
+        <ul>
+          <li>Machine learning models for yield prediction and classification in Buchwald–Hartwig HTE reactions</li>
+          <li>Solubility prediction models built on xTB-derived quantum descriptors</li>
+          <li>Reaction mechanism studies using semi-empirical (xTB) and DFT methods</li>
+        </ul>
+      </div>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <h2>Experience & Research</h2>
+      <div class="entry">
+        <span class="entry-title">Drug Discovery &amp; Molecular Modeling</span>
+        <span class="entry-meta">Aganitha Cognitive Solutions</span>
+        <ul>
+          <li>Filtering potential drug candidates in discovery pipelines</li>
+          <li>Protein–ligand docking using AutoDock and DiffDock</li>
+          <li>Molecular dynamics simulations to study PROTAC systems</li>
+          <li>Binding energy prediction for protein–ligand complexes using xTB</li>
+        </ul>
+      </div>
+    </section>
 
-    <ul>
-      <li><strong>Computational & Organic Chemistry</strong></li>
-      <ul>
-        <li>Built Machine learning models for the prediction and classification of yield for Buchwald Hartwig HTE reactions</li>
-        <li>Solubility prediction models using xTB-derived quantum descriptors</li>
-        <li>Reaction mechanism studies using semi-empirical (xTB) and DFT methods</li>
-      </ul>
+    <!-- EDUCATION -->
+    <section id="education" class="block">
+      <h2>Education</h2>
 
-      <li><strong>Drug Discovery & Molecular Modeling</strong></li>
-      <ul>
-        <li>Filtering potential drug candidates in discovery pipelines</li>
-        <li>Protein–ligand docking using AutoDock and DiffDock</li>
-        <li>Molecular dynamics simulations to study PROTAC systems</li>
-        <li>Binding energy prediction for protein–ligand complexes using xTB</li>
-      </ul>
-    </ul>
-  </section>
+      <div class="entry">
+        <span class="entry-title">PhD in Computational Chemistry</span>
+        <span class="entry-meta">University of Groningen · 2025–2029 (expected)</span>
+        <p>Marie Skłodowska-Curie Fellow — data-driven modeling of stereoselective catalysis</p>
+      </div>
 
-  <!-- BLOG -->
-  <section id="blogs">
-    <h2>Blog</h2>
-    <p> I also, sometimes, write <a href="https://medium.com/@nishimaru30" target="_blank">here</a> :)</p>
-  </section>
+      <div class="entry">
+        <span class="entry-title">M.Sc. Organic Chemistry</span>
+        <span class="entry-meta">Ramnarain Ruia College, University of Mumbai · 2020–2022 · CGPA: 9.88 / 10</span>
+      </div>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="contact-icons">
-      <li><a href="mailto:n.b.maru@rug.nl">📧 Email</a></li>
-      <li><a href="https://linkedin.com/in/nishi-maru" target="_blank">💼 LinkedIn</a></li>
-      <li><a href="https://github.com/nishimaru30" target="_blank">💻 GitHub</a></li>
-    </div>
-  </section>
+      <div class="entry">
+        <span class="entry-title">B.Sc. Chemistry</span>
+        <span class="entry-meta">Ramnarain Ruia College, University of Mumbai · 2017–2020 · CGPA: 9.68 / 10</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="block">
+      <h2>Projects</h2>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>atomic_chirality</h3>
+          <span class="status-tag">manuscript in prep</span>
+        </div>
+        <p>
+          A library for measuring chirality at the level of individual atomic environments, implementing
+          Moreau's continuous chirality measure with a Rust backend and a Python API. Co-first-authored
+          with Aster, targeting <em>Chemical Communications</em>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Δ-ML for NHC Catalysis</h3>
+          <span class="status-tag">in progress</span>
+        </div>
+        <p>
+          A delta-learning pipeline predicting DFT-level electronic descriptors from cheap GFN2-xTB
+          calculations across ~2,800 NHC ligands, paired with a censored-likelihood Gaussian process
+          that lets below-detection-limit reactions contribute to the model instead of being discarded.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>ML for Chemistry — CATALOOP Tutorial Series</h3>
+          <span class="status-tag">in progress</span>
+        </div>
+        <p>
+          A four-layer tutorial series for chemists learning ML: a diagnostic toolbox, a heuristic
+          model-selection agent, an LLM-wrapped conversational layer, and SHAP-based explainability.
+        </p>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="block">
+      <h2>Publications</h2>
+
+      <div class="entry">
+        <span class="entry-title">atomic_chirality: a library for atomic-environment chirality measures</span>
+        <span class="entry-meta">N. Maru*, A. [co-author]* · in preparation for Chemical Communications</span>
+      </div>
+
+      <div class="card placeholder">Add further publications here as they're accepted or preprinted.</div>
+    </section>
+
+    <!-- BLOGS -->
+    <section id="blogs" class="block">
+      <h2>Blogs</h2>
+      <p style="margin: 0 0 1rem;">
+        I write, sometimes, on <a href="https://medium.com/@nishimaru30" target="_blank">Medium</a>.
+      </p>
+      <div class="card placeholder">Add individual post links/excerpts here as you publish.</div>
+    </section>
+
+    <!-- MENTORING -->
+    <section id="mentoring" class="block">
+      <h2>Mentoring</h2>
+
+      <div class="entry">
+        <span class="entry-title">Graduate Teaching Assistant</span>
+        <span class="entry-meta">University of Utah</span>
+      </div>
+
+      <div class="card placeholder">Add mentees, TA roles, or supervision experience here.</div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section id="recommendations" class="block">
+      <h2>Recommendations</h2>
+      <div class="card placeholder">Add testimonials or references here once you have them.</div>
+    </section>
+
+  </main>
 
   <footer>
     <p>© 2026 Nishi Maru — Built with 💙 and HTML</p>
@@ -140,8 +377,33 @@
       body.classList.toggle("dark");
       const isDark = body.classList.contains("dark");
       toggleBtn.textContent = isDark ? "☀️" : "🌙";
-      localStorage.setItem("theme", isDark ? "dark": "light");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
     });
+  </script>
+
+  <!-- TAB LINKS: highlight the tab matching the section in view -->
+  <script>
+    const tabLinks = Array.from(document.querySelectorAll(".tab"));
+    const sections = tabLinks
+      .map(t => document.getElementById(t.getAttribute("href").slice(1)))
+      .filter(Boolean);
+
+    const setActive = (id) => {
+      tabLinks.forEach(t => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter(e => e.isIntersecting);
+        if (visible.length > 0) {
+          visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
+    );
+
+    sections.forEach(s => observer.observe(s));
   </script>
 </body>
 </html>
