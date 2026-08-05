@@ -18,7 +18,7 @@
       --accent: #2f6f6e;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 18px; }
     body {
       margin: 0;
       background: var(--paper);
@@ -74,7 +74,7 @@
     .tab:hover { color: var(--ink); border-bottom-color: var(--line); }
     .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 
-    main { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    main { max-width: 1400px; margin: 0 auto; padding: 3.5rem 2rem 5rem; }
 
     /* Profile row: photo + contacts on the left, bio on the right — equal-width columns */
     .profile-row {
@@ -87,7 +87,7 @@
     }
     .sidebar {
       width: 100%;
-      max-width: 280px;
+      max-width: 320px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -95,7 +95,7 @@
       gap: 1.25rem;
     }
     .profile-photo {
-      width: 200px; height: 200px; object-fit: cover;
+      width: 240px; height: 240px; object-fit: cover;
       border-radius: 6px; border: 1px solid var(--line);
     }
     .contact-links {
@@ -112,7 +112,7 @@
     }
     .contact-links a:hover { color: var(--accent); background: var(--line); }
 
-    .intro { max-width: 480px; }
+    .intro { max-width: 580px; }
     .intro h2 { font-size: 1.15rem; margin-bottom: 0.9rem; }
     .intro p { margin: 0 0 0.9rem; }
     .intro p:last-child { margin-bottom: 0; }
@@ -151,8 +151,15 @@
 
     .placeholder { border-style: dashed; color: var(--ink-soft); font-size: 0.88rem; }
 
+    .subsection { margin-bottom: 2rem; }
+    .subsection:last-child { margin-bottom: 0; }
+    .subsection h3 {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--ink-soft); margin-bottom: 0.9rem;
+    }
+
     footer {
-      max-width: 1100px; margin: 0 auto; padding: 1.5rem;
+      max-width: 1400px; margin: 0 auto; padding: 1.5rem;
       border-top: 1px solid var(--line); text-align: center;
       color: var(--ink-soft); font-size: 0.8rem;
     }
@@ -182,9 +189,8 @@
         <a class="tab" href="#projects">Projects</a>
         <a class="tab" href="#publications">Publications</a>
         <a class="tab" href="#blogs">Blogs</a>
-        <a class="tab" href="#mentoring">Mentoring</a>
-        <a class="tab" href="#mentors">Mentors</a>
-        <a class="tab" href="#recommendations">Recommendations</a>
+        <a class="tab" href="#talks">Talks &amp; Posters</a>
+        <a class="tab" href="#misc">Misc</a>
       </nav>
     </div>
   </header>
@@ -317,37 +323,50 @@
       <div class="card placeholder">Add individual post links/excerpts here as you publish.</div>
     </section>
 
-    <!-- MENTORING -->
-    <section id="mentoring" class="block">
-      <h2>Mentoring</h2>
+    <!-- TALKS & POSTERS -->
+    <section id="talks" class="block">
+      <h2>Talks &amp; Posters</h2>
 
-      <div class="entry">
-        <span class="entry-title">Graduate Teaching Assistant</span>
-        <span class="entry-meta">University of Utah</span>
+      <div class="subsection">
+        <h3>Talks</h3>
+        <div class="card placeholder">Add invited talks, conference presentations, or seminars here.</div>
       </div>
 
-      <div class="card placeholder">Add mentees, TA roles, or supervision experience here.</div>
+      <div class="subsection">
+        <h3>Posters</h3>
+        <div class="card placeholder">Add poster presentations here, with links to PDFs if you have them.</div>
+      </div>
     </section>
 
-    <!-- MENTORS -->
-    <section id="mentors" class="block">
-      <h2>Mentors</h2>
-      <p style="margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 0.92rem;">
-        A thank-you to the people who helped me get this far.
-      </p>
+    <!-- MISC -->
+    <section id="misc" class="block">
+      <h2>Misc</h2>
 
-      <div class="entry">
-        <span class="entry-title">Dr. Robert Pollice</span>
-        <span class="entry-meta">PhD Supervisor, University of Groningen</span>
+      <div class="subsection">
+        <h3>Mentors</h3>
+        <p style="margin: 0 0 1rem; color: var(--ink-soft); font-size: 0.92rem;">
+          A thank-you to the people who helped me get this far.
+        </p>
+        <div class="entry">
+          <span class="entry-title">Dr. Robert Pollice</span>
+          <span class="entry-meta">PhD Supervisor, University of Groningen</span>
+        </div>
+        <div class="card placeholder">Add labmates, past advisors, teachers, or anyone else you want to thank here.</div>
       </div>
 
-      <div class="card placeholder">Add labmates, past advisors, teachers, or anyone else you want to thank here.</div>
-    </section>
+      <div class="subsection">
+        <h3>Mentees</h3>
+        <div class="entry">
+          <span class="entry-title">Graduate Teaching Assistant</span>
+          <span class="entry-meta">University of Utah</span>
+        </div>
+        <div class="card placeholder">Add mentees, TA roles, or supervision experience here.</div>
+      </div>
 
-    <!-- RECOMMENDATIONS -->
-    <section id="recommendations" class="block">
-      <h2>Recommendations</h2>
-      <div class="card placeholder">Add testimonials or references here once you have them.</div>
+      <div class="subsection">
+        <h3>Recommendations</h3>
+        <div class="card placeholder">Add testimonials or references here once you have them.</div>
+      </div>
     </section>
 
   </main>
