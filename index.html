@@ -18,7 +18,7 @@
       --accent: #2f6f6e;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 18px; }
+    html { scroll-behavior: smooth; font-size: 16px; }
     body {
       margin: 0;
       background: var(--paper);
@@ -36,7 +36,7 @@
        edge, instead of inheriting the centered 960px content column. */
     header {
       width: 100%;
-      padding: 1.5rem 2rem;
+      padding: 1.75rem 2.5rem;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -74,28 +74,28 @@
     .tab:hover { color: var(--ink); border-bottom-color: var(--line); }
     .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 
-    main { max-width: 1400px; margin: 0 auto; padding: 3.5rem 2rem 5rem; }
+    main { max-width: 1650px; margin: 0 auto; padding: 4rem 2.5rem 5.5rem; }
 
     /* Profile row: photo + contacts on the left, bio on the right — equal-width columns */
     .profile-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
+      gap: 4.5rem;
       align-items: start;
-      margin-bottom: 4.5rem;
-      scroll-margin-top: 5.5rem;
+      margin-bottom: 5.5rem;
+      scroll-margin-top: 6rem;
     }
     .sidebar {
       width: 100%;
-      max-width: 320px;
+      max-width: 360px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.4rem;
     }
     .profile-photo {
-      width: 240px; height: 240px; object-fit: cover;
+      width: 270px; height: 270px; object-fit: cover;
       border-radius: 6px; border: 1px solid var(--line);
     }
     .contact-links {
@@ -107,18 +107,18 @@
       text-align: center;
     }
     .contact-links a {
-      display: block; padding: 0.65rem 0.75rem; font-size: 0.85rem;
+      display: block; padding: 0.8rem 0.9rem; font-size: 0.85rem;
       border-bottom: none; color: var(--ink);
     }
     .contact-links a:hover { color: var(--accent); background: var(--line); }
 
-    .intro { max-width: 580px; }
+    .intro { max-width: 680px; }
     .intro h2 { font-size: 1.15rem; margin-bottom: 0.9rem; }
     .intro p { margin: 0 0 0.9rem; }
     .intro p:last-child { margin-bottom: 0; }
 
     /* Sections */
-    section.block { margin-bottom: 4rem; scroll-margin-top: 5.5rem; }
+    section.block { margin-bottom: 5rem; scroll-margin-top: 6rem; }
     section.block:last-child { margin-bottom: 0; }
     section.block h2 {
       font-size: 1.1rem; padding-bottom: 0.6rem;
@@ -135,7 +135,7 @@
 
     .card {
       border: 1px solid var(--line); border-radius: 4px;
-      padding: 1.1rem 1.3rem; margin-bottom: 1.1rem;
+      padding: 1.35rem 1.6rem; margin-bottom: 1.25rem;
     }
     .card:last-child { margin-bottom: 0; }
     .card-head {
@@ -159,7 +159,7 @@
     }
 
     footer {
-      max-width: 1400px; margin: 0 auto; padding: 1.5rem;
+      max-width: 1650px; margin: 0 auto; padding: 1.5rem;
       border-top: 1px solid var(--line); text-align: center;
       color: var(--ink-soft); font-size: 0.8rem;
     }
@@ -372,7 +372,7 @@
   </main>
 
   <footer>
-    <p>© 2026 Nishi Maru — Built with 💙 and HTML</p>
+    <p>© Last Updated: 6/8/2026</p>
   </footer>
 
   <!-- TAB LINKS: highlight the tab matching the section in view -->
