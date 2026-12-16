@@ -5,7 +5,7 @@
   --ink-soft: #635e4f;    /* dates, places */
   --line: #dedbd0;        /* dividers */
   --accent: #2f6f6e;      /* section headings, links */
-  --accent-2: #2f6f6e;    /* group headings, hover */
+  --accent-2: #2f6f6e;    /* group headings */
   --tint: #f0eee5;        /* featured project */
   --top: #faf9f5;         /* top band and menu */
   --top-ink: #222019;
@@ -29,13 +29,13 @@ h1, h2, h3, h4, p { margin: 0; }
 h1, h2, h3, h4 { font-weight: 600; line-height: 1.35; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent-2); }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 
 /* Section links */
 .tabs {
   position: sticky; top: 0; z-index: 10;
-  background: var(--top);
+  background: var(--top); border-bottom: 1px solid var(--line);
 }
 .tabs-inner {
   position: relative;
