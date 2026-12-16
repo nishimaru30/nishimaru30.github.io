@@ -1,545 +1,351 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nishi Maru | PhD Candidate</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Move this block into style.css whenever convenient -->
-  <style>
-    :root {
-      --paper: #faf9f5;
-      --ink: #222019;
-      --ink-soft: #635e4f;
-      --line: rgba(34, 32, 25, 0.15);
-      --accent: #2f6f6e;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      line-height: 1.65;
-    }
-    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-    a:hover, a:focus-visible { border-bottom-color: currentColor; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    h1, h2, h3 { font-weight: 600; margin: 0; }
-
-    /* Header spans the full width so the name sits at the true left edge */
-    header {
-      width: 100%;
-      padding: 1.75rem 2.5rem;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--line);
-    }
-    .header-left { text-align: left; }
-    .header-left h1 { font-size: 1.6rem; text-align: left; }
-    .header-left p { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.92rem; text-align: left; }
-
-    .header-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.6rem;
-    }
-
-    /* TAB LINKS (top right) */
-    .tabs {
-      display: flex;
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      white-space: nowrap;
-      padding-bottom: 0.25rem;
-      border-bottom: 2px solid transparent;
-    }
-    .tab:not(:last-child) { margin-right: 1.35rem; }
-    .tab:hover { color: var(--ink); border-bottom-color: var(--line); }
-    .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
-
-    main { max-width: 1180px; margin: 0 auto; padding: 3.5rem 2.5rem 5.5rem; }
-
-    /* Profile row: fixed-width sidebar + a readable-width bio, both left-aligned */
-    .profile-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3.5rem;
-      align-items: flex-start;
-      margin-bottom: 5rem;
-      scroll-margin-top: 6rem;
-    }
-    .sidebar {
-      flex: 0 0 260px;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 1.25rem;
-    }
-    .profile-photo {
-      width: 100%; height: auto; display: block;
-      border-radius: 6px; border: 1px solid var(--line);
-    }
-    .contact-links {
-      list-style: none; margin: 1.75rem 0 0; padding: 0; width: 100%;
-      display: flex; flex-flow: row wrap; gap: 0.6rem;
-    }
-    .contact-links li {
-      border: 1px solid var(--line); border-radius: 4px;
-    }
-    .contact-links a {
-      display: flex; align-items: center; gap: 0.55rem;
-      padding: 0.6rem 1rem; font-size: 0.85rem;
-      border-bottom: none; color: var(--ink);
-      transition: background 0.18s ease;
-    }
-    .contact-links .icon {
-      width: 1.1rem; text-align: center; flex-shrink: 0;
-      font-size: 0.9rem; line-height: 1;
-    }
-    .contact-links li:hover { border-color: var(--accent); }
-    .contact-links a:hover { color: var(--accent); background: rgba(47, 111, 110, 0.06); }
-
-    .intro { flex: 1; max-width: 760px; }
-    .intro h2 { font-size: 1.15rem; margin-bottom: 0.9rem; }
-    .intro p { margin: 0 0 0.9rem; }
-    .intro p:last-child { margin-bottom: 0; }
-
-    /* Sections */
-    section.block { max-width: none; margin-bottom: 4.5rem; scroll-margin-top: 6rem; }
-    section.block:last-child { margin-bottom: 0; }
-    section.block h2 {
-      font-size: 1.1rem; padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--line); margin-bottom: 1.25rem;
-    }
-
-    .entry { margin-bottom: 1.5rem; }
-    .entry:last-child { margin-bottom: 0; }
-    .entry-title { font-weight: 600; }
-    .entry-meta { color: var(--ink-soft); font-size: 0.8rem; display: block; margin: 0.15rem 0 0.5rem; }
-    .entry ul { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.9rem; }
-    .entry ul li { margin-bottom: 0.25rem; }
-    .entry p { margin: 0.4rem 0 0; font-size: 0.92rem; }
-
-    .card {
-      border: 1px solid var(--line); border-radius: 4px;
-      padding: 1.35rem 1.6rem; margin-bottom: 1.25rem;
-    }
-    .card:last-child { margin-bottom: 0; }
-    .card-head {
-      display: flex; align-items: baseline; justify-content: space-between;
-      gap: 1rem; margin-bottom: 0.5rem;
-    }
-    .card-head h3 { font-size: 0.98rem; }
-    .status-tag {
-      font-size: 0.72rem; color: var(--accent); border: 1px solid var(--accent);
-      border-radius: 999px; padding: 0.12rem 0.6rem; white-space: nowrap;
-    }
-    .card p { margin: 0; font-size: 0.9rem; }
-
-    .placeholder { border-style: dashed; color: var(--ink-soft); font-size: 0.88rem; }
-
-    .subsection { margin-bottom: 2rem; }
-    .subsection:last-child { margin-bottom: 0; }
-    .subsection h3 {
-      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--ink-soft); margin-bottom: 0.9rem;
-    }
-
-    footer {
-      max-width: 1180px; margin: 0 auto; padding: 1.5rem;
-      border-top: 1px solid var(--line); text-align: center;
-      color: var(--ink-soft); font-size: 0.8rem;
-    }
-
-    @media (max-width: 640px) {
-      .profile-row { flex-direction: column; align-items: center; }
-      .sidebar { flex: none; width: 100%; max-width: 260px; margin: 0 auto; }
-      .intro { max-width: none; text-align: left; }
-      .contact-links { justify-content: center; }
-      header { flex-direction: column; padding: 1.25rem 1.5rem; }
-      .header-right { align-items: flex-start; width: 100%; }
-      .tabs { width: 100%; }
-      main { padding: 2.5rem 1.5rem 4rem; }
-    }
-  </style>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <h1>Nishi Maru</h1>
-      <p>Computational Chemist • PhD Candidate • Machine Learning for Chemistry</p>
+  <!-- Section links: stay at the top while scrolling -->
+  <nav class="tabs" aria-label="Section navigation">
+    <div class="tabs-inner">
+      <a class="tab" href="#about">About</a>
+      <a class="tab" href="#experience">Experience</a>
+      <a class="tab" href="#projects">Projects</a>
+      <a class="tab" href="#publications">Publications</a>
+      <a class="tab" href="#talks">Talks &amp; Posters</a>
+      <a class="tab" href="#blogs">Blogs</a>
+      <a class="tab" href="#misc">Misc</a>
     </div>
+  </nav>
 
-    <div class="header-right">
-      <!-- TAB LINKS -->
-      <nav class="tabs" aria-label="Section navigation">
-        <a class="tab" href="#about">About</a>
-        <a class="tab" href="#experience">Experience</a>
-        <a class="tab" href="#projects">Projects</a>
-        <a class="tab" href="#publications">Publications</a>
-        <a class="tab" href="#blogs">Blogs</a>
-        <a class="tab" href="#talks">Talks &amp; Posters</a>
-        <a class="tab" href="#misc">Misc</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- PHOTO + CONTACTS (left) / DESCRIPTION (right) -->
-    <div id="about" class="profile-row">
-      <aside class="sidebar">
-        <img src="images/profile.jpg" alt="Nishi Maru" class="profile-photo" />
-      </aside>
-
+  <!-- Name, bio, contacts, photo -->
+  <header id="about" class="hero">
+    <div class="hero-inner">
       <div class="intro">
+        <h1>Nishi Maru</h1>
+        <p class="tagline">Computational Chemist • PhD Candidate • Machine Learning for Chemistry</p>
         <h2>About Me</h2>
         <p>
           I’m a PhD student in the Stratingh Institute of Chemistry at the University of Groningen,
           focusing on computational representations of chiral moieties and machine learning models
-          for stereoselective reactions. 
+          for stereoselective reactions.
         </p>
         <p>
           I am a Marie Skłodowska-Curie PhD Fellow in the
-          <a href="https://www.tu-chemnitz.de/cataloop/" target="_blank">CATALOOP</a> network,
-          working with <a href="https://pollicegroup.web.rug.nl" target="_blank">Dr. Robert Pollice</a>.
+          <a href="https://www.tu-chemnitz.de/cataloop/" target="_blank" rel="noopener">CATALOOP</a> network,
+          working with <a href="https://pollicegroup.web.rug.nl" target="_blank" rel="noopener">Dr. Robert Pollice</a>.
         </p>
         <p>
           Before my PhD, I worked at
-          <a href="https://www.aganitha.ai/" target="_blank">Aganitha Cognitive Solutions</a>
+          <a href="https://www.aganitha.ai/" target="_blank" rel="noopener">Aganitha Cognitive Solutions</a>
           on drug discovery, predictive analytics, and molecular modeling.
         </p>
         <p>
           Outside of research, I enjoy reading fiction, painting and hiking! Feel free to get in touch if you wish to collaborate, learn
-          more about me, or just say hi! :) 
+          more about me, or just say hi! :)
         </p>
 
         <ul class="contact-links">
           <li><a href="mailto:nishimaru30@gmail.com"><span class="icon">📧</span><span>Email</span></a></li>
-          <li><a href="https://linkedin.com/in/nishi-maru" target="_blank"><span class="icon">💼</span><span>LinkedIn</span></a></li>
-          <li><a href="https://github.com/nishimaru30" target="_blank"><span class="icon">💻</span><span>GitHub</span></a></li>
+          <li><a href="https://linkedin.com/in/nishi-maru" target="_blank" rel="noopener"><span class="icon">💼</span><span>LinkedIn</span></a></li>
+          <li><a href="https://github.com/nishimaru30" target="_blank" rel="noopener"><span class="icon">💻</span><span>GitHub</span></a></li>
           <!-- Add your real ORCID iD and Twitter/X handle below -->
-          <li><a href="https://orcid.org/0009-0008-8461-2050" target="_blank"><span class="icon">🪪</span><span>ORCID</span></a></li>
-          <li><a href="https://twitter.com/nishimaru30" target="_blank"><span class="icon">🐦</span><span>Twitter</span></a></li>
+          <li><a href="https://orcid.org/0009-0008-8461-2050" target="_blank" rel="noopener"><span class="icon">🪪</span><span>ORCID</span></a></li>
+          <li><a href="https://twitter.com/nishimaru30" target="_blank" rel="noopener"><span class="icon">🐦</span><span>Twitter</span></a></li>
         </ul>
       </div>
+      <img src="images/profile.jpg" alt="Nishi Maru" class="profile-photo" width="1024" height="1536" />
     </div>
+  </header>
 
-    <!-- Experience -->
+  <main>
     <section id="experience" class="block">
       <h2>Experience</h2>
-
-      <div class="entry">
-        <span class="entry-title">Visiting Researcher</span>
-        <span class="entry-meta">University of Oxford · August 2026 - October 2026</span>
-        <p> Working with <a href = "https://fletcher.site.ox.ac.uk/stephen-p-fletcher" target="_blank">Prof Stephen P. Fletcher</a> on mechanistic investigation of Rhodium Catalysed asymmetric reactions</p>
+      <div class="content">
+      <div class="job">
+        <p class="when">August 2026 - October 2026</p>
+        <div>
+          <h3>Visiting Researcher</h3>
+          <p class="where">University of Oxford</p>
+          <p>Working with <a href="https://fletcher.site.ox.ac.uk/stephen-p-fletcher" target="_blank" rel="noopener">Prof Stephen P. Fletcher</a> on mechanistic investigation of Rhodium Catalysed asymmetric reactions</p>
+        </div>
       </div>
 
-      <div class="entry">
-        <span class="entry-title">PhD - Computational Chemistry</span>
-        <span class="entry-meta">University of Groningen · August 2025 – July 2029 (expected)</span>
-        <p>Marie Skłodowska-Curie Fellow — data-driven modeling of stereoselective catalysis</p>
+      <div class="job">
+        <p class="when">August 2025 – July 2029 (expected)</p>
+        <div>
+          <h3>PhD - Computational Chemistry</h3>
+          <p class="where">University of Groningen</p>
+          <p>Marie Skłodowska-Curie Fellow — data-driven modeling of stereoselective catalysis</p>
+        </div>
       </div>
 
-      <div class="entry">
-        <span class="entry-title">PhD student</span>
-        <span class="entry-meta">University of Utah · August 2024 - May 2025</span>
-        <p> Completed first year grad courses (chemistry + AI), lab rotation with Prof Matthew Sigman, and teaching first year undergraduate course - General Chemistry I</p>
+      <div class="job">
+        <p class="when">August 2024 - May 2025</p>
+        <div>
+          <h3>PhD student</h3>
+          <p class="where">University of Utah</p>
+          <p>Completed first year grad courses (chemistry + AI), lab rotation with Prof Matthew Sigman, and teaching first year undergraduate course - General Chemistry I</p>
+        </div>
       </div>
 
-      <div class="entry">
-        <span class="entry-title">Junior Scientist - 1</span>
-        <span class="entry-meta">Aganitha Cognitive Solutions · August 2022 – June 2024</span>
-        <p>Multiple projects, check my <a href="#projects">Projects</a> section for details.</p>
+      <div class="job">
+        <p class="when">August 2022 – June 2024</p>
+        <div>
+          <h3>Junior Scientist - 1</h3>
+          <p class="where">Aganitha Cognitive Solutions</p>
+          <p>Multiple projects, check my <a href="#projects">Projects</a> section for details.</p>
+        </div>
+      </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
     <section id="projects" class="block">
       <h2>Projects</h2>
-
-      <div class="card">
-        <div class="card-head">
-          <h3>atomic_chirality</h3>
-          <span class="status-tag">manuscript in prep</span>
+      <div class="content">
+        <h3 class="group">PhD research</h3>
+        <div class="projects">
+          <article class="project lead">
+            <h4>atomic_chirality</h4>
+            <p class="status">manuscript in prep</p>
+            <p>A library for measuring chirality at the level of individual atomic environments,
+            a continuous chirality measure with a Rust backend and a Python API. Co-first-authored
+            with Aster, targeting <em>Chemical Communications</em>.</p>
+          <svg class="enantiomers" viewBox="0 0 260 120" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="stereocentre">
+                <path class="m-bond" d="M62 56 62 22M62 56 28 74" />
+                <path class="m-wedge" d="M62 56 88 88 96 80z" />
+                <path class="m-bond" d="M67.500 54.500l1.200 4M73 51.600l2 6.400M78.500 48.700l2.800 8.800M84 45.800l3.600 11.200" />
+                <circle class="m-c" cx="62" cy="56" r="4" />
+                <circle class="m-s1" cx="62" cy="16" r="8" />
+                <circle class="m-s2" cx="22" cy="77" r="8" />
+                <circle class="m-s3" cx="97" cy="90" r="10" />
+                <circle class="m-s4" cx="95" cy="48" r="6" />
+              </g>
+            </defs>
+            <use href="#stereocentre" />
+            <path class="m-mirror" d="M130 6V114" />
+            <use href="#stereocentre" transform="matrix(-1 0 0 1 260 0)" />
+          </svg>
+          </article>
+          <article class="project">
+            <h4>Mechanistic investigation of Rh - catalysed reaction</h4>
+            <p class="status">in progress</p>
+            <p>Studying the mechanistic details of Rh-catalysed asymmetric reaction reactions. This is in collaboration with Prof Stephen P. Fletcher.</p>
+          </article>
+          <article class="project">
+            <h4>Δ-ML for NHC Catalysis</h4>
+            <p class="status">in progress</p>
+            <p>Developing a Δ-machine learning model to predict DFT properties for NHCs,
+            using xTB descriptors.</p>
+          </article>
+          <article class="project">
+            <h4>Data driven NHC Catalysis</h4>
+            <p class="status">in progress</p>
+            <p>Building ML models for the prediction of reaction outcomes in NHC-catalysed reactions.</p>
+          </article>
         </div>
-        <p>
-          A library for measuring chirality at the level of individual atomic environments, 
-          a continuous chirality measure with a Rust backend and a Python API. Co-first-authored
-          with Aster, targeting <em>Chemical Communications</em>.
-        </p>
-      </div>
 
-     <div class="card">
-        <div class="card-head">
-          <h3>Mechanistic investigation of Rh - catalysed reaction</h3>
-          <span class="status-tag">in progress</span>
+        <h3 class="group">Industry, at Aganitha</h3>
+        <div class="projects two-up">
+          <article class="project">
+            <h4>Buchwald Hartwig HTE dataset - Yield prediction (Aganitha)</h4>
+            <p class="status">client project - NDA</p>
+            <p>Built ML models for yield prediction.</p>
+          </article>
+          <article class="project">
+            <h4>Order informatics (Aganitha)</h4>
+            <p class="status">client project - NDA</p>
+            <p>Mining chemical structures of odour-causing and order-removing compounds from patent documents.</p>
+          </article>
+          <article class="project">
+            <h4>Force Field Parameterization for SMOLs (Aganitha)</h4>
+            <p class="status">Internal</p>
+            <p>Developed force field models using classical methods, using General Amber Force Field (GAFF) and
+            Tailor-Made Force Fields (TMFF), for an accurate representation of molecular systems in molecular dynamics simulations.</p>
+          </article>
+          <article class="project">
+            <h4>Drug discovery (Aganitha)</h4>
+            <p class="status">client project - NDA + internal - PROTACS</p>
+            <p>Conducted docking studies using classical method - AutoDock Vina and a diffusion-based model - DiffDock
+            Built a pipeline for filtering molecules using RDKit - based on Lipinski's Rule of 5 + a few medicinal chemistry aspects</p>
+          </article>
+          <article class="project">
+            <h4>Reaction Modeling (Aganitha)</h4>
+            <p class="status">Internal</p>
+            <p>Studied Ni-catalysed cross-electrophile reactions, its mechanism and pathway and provided insights in optimising the conditions and product selectivity.
+            Implemented xTB to accelerate DFT jobs, reducing computational time while maintaining reasonable accuracy.</p>
+          </article>
+          <article class="project">
+            <h4>Solubility Prediction (Aganitha)</h4>
+            <p class="status">Internal</p>
+            <p>Designed molecular descriptors using xTB and tested various Machine learning algorithms to predict solubility.
+            Tested the ML metrics with models developed using DFT-based molecular descriptors.</p>
+          </article>
         </div>
-        <p>
-          Studying the mechanistic details of Rh-catalysed asymmetric reaction reactions. This is in collaboration with Prof Stephen P. Fletcher.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h3>Δ-ML for NHC Catalysis</h3>
-          <span class="status-tag">in progress</span>
-          </div>
-          <p>
-            Developing a Δ-machine learning model to predict DFT properties for NHCs, 
-            using xTB descriptors.
-        </p>
-      </div>
-
-      <div class = "card">
-        <div class="card-head">
-          <h3>Data driven NHC Catalysis</h3>
-          <span class="status-tag">in progress</span>
-        </div>
-        <p>
-          Building ML models for the prediction of reaction outcomes in NHC-catalysed reactions.
-        </p>
-      </div>
-
-      <div class = "card">
-        <div class="card-head">
-          <h3>Buchwald Hartwig HTE dataset - Yield prediction (Aganitha)</h3>
-          <span class="status-tag">client project - NDA</span>
-        </div>
-        <p>
-          Built ML models for yield prediction.
-        </p>
-      </div>
-
-      <div class ="card">
-        <div class="card-head">
-          <h3>Order informatics (Aganitha)</h3>
-          <span class="status-tag">client project - NDA</span>
-        </div>
-        <p>
-          Mining chemical structures of odour-causing and order-removing compounds from patent documents.  
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <h3>Force Field Parameterization for SMOLs (Aganitha) </h3>
-          <span class="status-tag">Internal</span>
-        </div>
-        <p>
-          Developed force field models using classical methods, using General Amber Force Field (GAFF) and 
-          Tailor-Made Force Fields (TMFF), for an accurate representation of molecular systems in molecular dynamics simulations. 
-        </p>
-      </div>
-
-      <div = class="card">
-        <div class="card-head">
-          <h3>Drug discovery (Aganitha)</h3>
-          <span class="status-tag">client project - NDA + internal - PROTACS</span>
-        </div>
-        <p> Conducted docking studies using classical method - AutoDock Vina and a diffusion-based model - DiffDock 
-          Built a pipeline for filtering molecules using RDKit - based on Lipinski's Rule of 5 + a few medicinal chemistry aspects        
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h3>Reaction Modeling (Aganitha)</h3>
-          <span class="status-tag">Internal</span>
-        </div>
-        <p>
-          Studied Ni-catalysed cross-electrophile reactions, its mechanism and pathway and provided insights in optimising the conditions and product selectivity.
-          Implemented xTB to accelerate DFT jobs, reducing computational time while maintaining reasonable accuracy.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h3>Solubility Prediction (Aganitha)</h3>
-          <span class="status-tag">Internal</span>
-        </div>
-        <p>
-          Designed molecular descriptors using xTB and tested various Machine learning algorithms to predict solubility.
-          Tested the ML metrics with models developed using DFT-based molecular descriptors.
-        </p>
       </div>
     </section>
-    
-    <!-- PUBLICATIONS -->
+
     <section id="publications" class="block">
       <h2>Publications</h2>
-
-      <div class="entry">
-        <span class="entry-title">atomic_chirality: a library for atomic-environment chirality measures</span>
-        <span class="entry-meta">N. Maru*, A. [co-author]* · in preparation for Chemical Communications</span>
+      <div class="content">
+        <article class="paper">
+          <h3>atomic_chirality: a library for atomic-environment chirality measures</h3>
+          <p>N. Maru*, A. [co-author]*</p>
+          <p class="status">in preparation for Chemical Communications</p>
+        </article>
       </div>
     </section>
 
-    <!-- BLOGS -->
-    <section id="blogs" class="block">
-      <h2>Blogs</h2>
-      <p style="margin: 0 0 1rem;">
-        I write, sometimes, on <a href="https://medium.com/@nishimaru30" target="_blank">Medium</a>. I am currently planning to move to substack!
-      </p>
-    </section>
-
-    <!-- TALKS & POSTERS -->
     <section id="talks" class="block">
       <h2>Talks &amp; Posters</h2>
-
-      <div class="subsection">
-        <h3>Talks</h3>
-        <div class="card placeholder">No talks so far, can't wait to add my first one!</div>
-      </div>
-
-      <div class="subsection">
-        <h3>Posters</h3>
-        <div class="card">
-          <div class="card-head">
-            <h3>CHAINS 2025</h3>
-            <span class="status-tag">Veldhoven, Netherlands, December 2025</span>
+      <div class="content">
+        <h3 class="group">Posters</h3>
+        <article class="job">
+          <p class="when">June 2026</p>
+          <div>
+            <h4>CAMLC 2026</h4>
+            <p class="where">Zaragoza, Spain</p>
+            <p>Presented work on delta machine learning!</p>
           </div>
-          <p>
-            Presented Atomic chirality work along with Aster!
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h3>GroMo 2026</h3>
-            <span class="status-tag">Groningen, Netherlands, April 2026</span>
+        </article>
+        <article class="job">
+          <p class="when">April 2026</p>
+          <div>
+            <h4>GroMo 2026</h4>
+            <p class="where">Groningen, Netherlands</p>
+            <p>Presented work on Data driven NHC organocatalysis.</p>
           </div>
-          <p>
-            Presented work on Data driven NHC organocatalysis.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h3>CAMLC 2026</h3>
-            <span class="status-tag">Zaragoza, Spain, June 2026</span>
+        </article>
+        <article class="job">
+          <p class="when">December 2025</p>
+          <div>
+            <h4>CHAINS 2025</h4>
+            <p class="where">Veldhoven, Netherlands</p>
+            <p>Presented Atomic chirality work along with Aster!</p>
           </div>
-          <p>
-            Presented work on delta machine learning!
-          </p>
-        </div>
+        </article>
+
+        <h3 class="group">Talks</h3>
+        <p class="soft">No talks so far, can't wait to add my first one!</p>
       </div>
     </section>
 
-    <!-- MISC -->
+    <section id="blogs" class="block">
+      <h2>Blogs</h2>
+      <div class="content">
+      <p>
+        I write, sometimes, on <a href="https://medium.com/@nishimaru30" target="_blank" rel="noopener">Medium</a>. I am currently planning to move to substack!
+      </p>
+      </div>
+    </section>
+
     <section id="misc" class="block">
       <h2>Misc</h2>
+      <div class="content">
+        <h3 class="group">Mentors</h3>
+        <p class="soft">A thank-you to the people who helped me get this far.</p>
+        <div class="people">
+          <article>
+            <h4>Dr. Robert Pollice</h4>
+            <p class="where">PhD Supervisor, University of Groningen</p>
+            <p>For offering me the MSCA position and always supporting my work.</p>
+          </article>
+          <article>
+            <h4>Dr. Kaci Kuntz</h4>
+            <p class="where">Teaching Head, Univerity of Utah</p>
+            <p>For her unwavering support during one of the most challenging times in my life.</p>
+          </article>
+          <article>
+            <h4>Dr. Antarip Halder</h4>
+            <p class="where">Comp Chem Team lead, Aganitha</p>
+            <p>For teaching me how to think better in research and life!</p>
+          </article>
+          <article>
+            <h4>Chanukya Nanduru</h4>
+            <p class="where">Director, Aganitha</p>
+            <p>For trusting me with challenging projects and helping me learn the importance of effective communication.</p>
+          </article>
+          <article>
+            <h4>Prasad Chodavarapu</h4>
+            <p class="where">CEO, Aganitha</p>
+            <p>For his visionary leadership and appreciation for my writing.</p>
+          </article>
+          <article>
+            <h4>Dr. Kamini Donde</h4>
+            <p class="where">Undergraduate Professor, Ruia College</p>
+            <p>For helping me get over the fear of public speaking.</p>
+          </article>
+        </div>
 
-      <div class="subsection">
-        <h3>Mentors</h3>
-        <p style="margin: 0 0 1rem; color: var(--ink-soft); font-size: 0.92rem;">
-          A thank-you to the people who helped me get this far.
-        </p>
-        <div class="entry">
-          <span class="entry-title">Dr. Robert Pollice</span>
-          <span class="entry-meta">PhD Supervisor, University of Groningen</span>
-          <p>For offering me the MSCA position and always supporting my work.</p>
+        <h3 class="group">Mentees</h3>
+        <div class="people">
+          <article>
+            <h4>Aster Kovacs</h4>
+            <p class="where">University of Groningen</p>
+            <p>Supervising their second master's project - built atomic chirality module!</p>
+          </article>
+          <article>
+            <h4>Graduate Teaching Assistant</h4>
+            <p class="where">University of Utah</p>
+            <p>Had so much fun teaching the first year undergraduates at UoU!</p>
+          </article>
         </div>
-        <div class="entry">
-          <span class="entry-title">Dr. Kaci Kuntz </span>
-          <span class="entry-meta">Teaching Head, Univerity of Utah</span>
-          <p>For her unwavering support during one of the most challenging times in my life.</p>
-        </div>
-        <div class="entry">
-          <span class="entry-title">Dr. Antarip Halder</span>
-          <span class="entry-meta">Comp Chem Team lead, Aganitha</span>
-          <p>For teaching me how to think better in research and life!</p>
-        </div>
-        <div class="entry">
-          <span class="entry-title">Chanukya Nanduru</span>
-          <span class="entry-meta">Director, Aganitha</span>
-          <p>For trusting me with challenging projects and helping me learn the importance of effective communication.</p>
-        </div>
-        <div class="entry">
-          <span class="entry-title">Prasad Chodavarapu</span>
-          <span class="entry-meta">CEO, Aganitha</span>
-          <p>For his visionary leadership and appreciation for my writing.</p>
-        </div>
-        <div class="entry">
-          <span class="entry-title">Dr. Kamini Donde</span>
-          <span class="entry-meta">Undergraduate Professor, Ruia College</span>
-          <p>For helping me get over the fear of public speaking.</p>
-        </div>
-        
-      </div>
 
-      <div class="subsection">
-        <h3>Mentees</h3>
-        <div class="entry">
-          <span class="entry-title">Aster Kovacs</span>
-          <span class="entry-meta">University of Groningen</span>
-          <p>Supervising their second master's project - built atomic chirality module!</p>
-        </div>
-        <div class="entry">
-          <span class="entry-title">Graduate Teaching Assistant</span>
-          <span class="entry-meta">University of Utah</span>
-          <p>Had so much fun teaching the first year undergraduates at UoU!</p>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>A list of people I look upto: </h3>
-        <div class="entry">
-          <span class="entry-title">Patrick Collison</span>
-          <span class="entry-meta">CEO, Stripe</span>
-          <p>If you're looking for inspiration, read his <a href="https://patrickcollison.com/about">blogs</a>. 10/10  </p>
-        </div>
-        <div class="entry">
-          <span class="entry-title">Corin Wagen</span>
-          <span class="entry-meta">CEO, Rowan</span>
-          <p> A good mix of tech, chemistry and life! His <a href="https://cwagen.substack.com/">substack</a> is worth a visit.</p>
+        <h3 class="group">A list of people I look upto:</h3>
+        <div class="people">
+          <article>
+            <h4>Patrick Collison</h4>
+            <p class="where">CEO, Stripe</p>
+            <p>If you're looking for inspiration, read his <a href="https://patrickcollison.com/about">blogs</a>. 10/10</p>
+          </article>
+          <article>
+            <h4>Corin Wagen</h4>
+            <p class="where">CEO, Rowan</p>
+            <p>A good mix of tech, chemistry and life! His <a href="https://cwagen.substack.com/">substack</a> is worth a visit.</p>
+          </article>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer>
     <p>© Last updated: August 9, 2026</p>
   </footer>
 
-  <!-- TAB LINKS: highlight the tab matching the section in view -->
+  <!-- Highlight the link for the section in view -->
   <script>
-    const tabLinks = Array.from(document.querySelectorAll(".tab"));
-    const sections = tabLinks
-      .map(t => document.getElementById(t.getAttribute("href").slice(1)))
-      .filter(Boolean);
+    const bar = document.querySelector(".tabs-inner");
+    const tabs = [...document.querySelectorAll(".tab")];
+    const sections = tabs.map(t => document.querySelector(t.getAttribute("href")));
+    let current = null;
 
-    const setActive = (id) => {
-      tabLinks.forEach(t => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
-    };
+    function update() {
+      const line = bar.offsetHeight + 60;
+      let i = 0;
+      sections.forEach((s, n) => { if (s.getBoundingClientRect().top <= line) i = n; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) i = sections.length - 1;
+      if (tabs[i] === current) return;
+      current = tabs[i];
+      tabs.forEach(t => {
+        t.classList.toggle("active", t === current);
+        if (t === current) t.setAttribute("aria-current", "true");
+        else t.removeAttribute("aria-current");
+      });
+      // On phones the links scroll sideways: keep the current one visible
+      bar.scrollLeft = current.offsetLeft - (bar.clientWidth - current.offsetWidth) / 2;
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter(e => e.isIntersecting);
-        if (visible.length > 0) {
-          visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
-    );
-
-    sections.forEach(s => observer.observe(s));
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   </script>
 </body>
 </html>
